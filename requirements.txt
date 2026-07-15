@@ -4,3 +4,7 @@ requests
 ipykernel
 ipywidgets
 openai-agents
+pydantic
+gradio
+requests
+ddgs
