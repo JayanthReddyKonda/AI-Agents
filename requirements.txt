@@ -8,3 +8,4 @@ pydantic
 gradio
 requests
 ddgs
+uv add langgraph langchain langchain-openai pydantic
