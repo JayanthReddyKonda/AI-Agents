@@ -2,11 +2,12 @@ import os
 from pinecone import Pinecone,ServerlessSpec
 from langchain_pinecone import PineconeVectorStore
 from langchain_google_genai import GoogleGenerativeAIEmbeddings
+from dotenv import find_dotenv,load_dotenv
+
+load_dotenv(find_dotenv())
 
 
-pinecone_api_key = os.environ.get("PINECONE_API_KEY")
-
-pc = Pinecone(api_key=pinecone_api_key)
+pc = Pinecone()
 
 
 index_name = "langchain-rag"
@@ -14,7 +15,7 @@ index_name = "langchain-rag"
 if not pc.has_index(index_name):
     pc.create_index(
         name=index_name,
-        dimension=1536,
+        dimension=3072,
         metric="cosine",
         spec=ServerlessSpec(cloud="aws", region="us-east-1"),
     )
